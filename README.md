@@ -89,7 +89,7 @@ ADRs are numbered in the order they're written.
 |---|---|---|
 | 1 | Repository and CI | ✅ Done |
 | 2 | Two organisations with guardrails | ✅ Done |
-| 3 | Terraform reaches every account | 🟦 In progress |
+| 3 | Terraform reaches every account | ✅ Done |
 | 4 | First core network and segment matrix | ⬜ |
 | 5 | IPAM hands out the addresses | ⬜ |
 | 6 | Centralised inspection | ⬜ |
