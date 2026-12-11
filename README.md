@@ -84,7 +84,7 @@ Every trade-off is written down: context, options, decision, consequences, and c
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Repository and CI | ✅ Done |
-| 2 | Two organisations with guardrails | 🟦 In progress |
+| 2 | Two organisations with guardrails | ✅ Done |
 | 3 | Terraform reaches every account | ⬜ |
 | 4 | First core network and segment matrix | ⬜ |
 | 5 | IPAM hands out the addresses | ⬜ |
