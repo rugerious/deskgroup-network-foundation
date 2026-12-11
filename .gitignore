@@ -1,0 +1,41 @@
+# --- Private tracker: never on GitHub ---
+*_continue.md
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Variable files hold account IDs, emails and CIDRs: never committed.
+# Commit only the *.tfvars.example templates.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# --- Secrets and local config ---
+.env
+.env.*
+*.pem
+*.key
+.aws/
+
+# --- Python (verify scripts) ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Ansible ---
+*.retry
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
