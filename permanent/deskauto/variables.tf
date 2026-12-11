@@ -1,3 +1,8 @@
+variable "expected_account_id" {
+  description = "Deskauto management account ID. Terraform refuses to run anywhere else."
+  type        = string
+}
+
 variable "home_region" {
   description = "Region the provider uses for regional API calls."
   type        = string

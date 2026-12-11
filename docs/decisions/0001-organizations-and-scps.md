@@ -50,6 +50,20 @@ We chose **Option C**. It gives the same preventive guardrails Control Tower wou
 | `DenyLeaveAndCloseAccount` (existing) | Accounts can't leave the org or close themselves |
 | `DenyOutsideAllowedRegions` (new) | Only `eu-west-2` and `eu-west-1`, with global services exempt. `networkmanager:*` is exempt on purpose: Cloud WAN's global control plane would break otherwise |
 
+## Deskbank: a second, separate organisation
+
+Deskbank is a regulated subsidiary, so it gets its **own** organisation rather than an OU inside Deskauto's. That separation is the whole point of the cross-organisation design in later tasks (RAM sharing, Transit Gateway peering).
+
+- **New management account,** created by hand (an account can't create itself), root MFA on, no root access keys.
+- **Day-to-day access** through an IAM user with console sign-in and MFA. The CLI uses `aws login`, so there are **no long-lived access keys** in this organisation.
+- **Terraform owns the organisation** (`aws_organizations_organization`), because it's new. Deskauto's organisation is only read, because it already existed.
+- **Same guardrails, own copy:** `DenyLeaveAndCloseAccount` and `DenyOutsideAllowedRegions` on the `deskbank-workloads` OU.
+- **Budget:** $20 per month for the whole organisation (no account filter needed, everything in it is Deskbank).
+
+## Safety: each Terraform root is locked to its account
+
+Both roots set `allowed_account_ids`. With two organisations and credentials that can switch in the same shell, a plan against the wrong account is a real risk. Terraform now refuses to run unless the credentials belong to the expected management account.
+
 ## Cost
 
 - **Hourly:** zero. Organizations, OUs, SCPs and member accounts are free.

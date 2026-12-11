@@ -47,7 +47,9 @@ _Diagram arrives with the first core network (Task 4)._
 
 ```text
 .
-├── permanent/        # organisations, accounts, SCPs, state bucket — long-lived
+├── permanent/
+│   ├── deskauto/     # Deskauto OU, accounts, SCPs, budget — long-lived
+│   └── deskbank/     # Deskbank organisation, accounts, SCPs, budget — long-lived
 ├── base/             # the healthy network — built and destroyed every session
 ├── scenarios/        # each scenario breaks one thing on top of base
 ├── verify/           # scripts that prove the network works (or doesn't)
