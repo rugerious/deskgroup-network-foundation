@@ -47,6 +47,7 @@ _Diagram arrives with the first core network (Task 4)._
 
 ```text
 .
+├── modules/          # reusable modules (state-bucket)
 ├── permanent/
 │   ├── deskauto/     # Deskauto OU, accounts, SCPs, budget — long-lived
 │   └── deskbank/     # Deskbank organisation, accounts, SCPs, budget — long-lived
@@ -69,15 +70,18 @@ Every trade-off is written down: context, options, decision, consequences, and c
 |---|---|---|
 | [0000](docs/decisions/0000-template.md) | ADR template | Template |
 | [0001](docs/decisions/0001-organizations-and-scps.md) | Organizations, an OU and SCPs instead of Control Tower | Accepted |
-| 0002 | Segment matrix | Planned |
-| 0003 | Addressing strategy (IPAM) | Planned |
-| 0004 | Inspection model and cost | Planned |
-| 0005 | Private NAT vs Cloud WAN 1:1 NAT for overlapping ranges | Planned |
-| 0006 | Direct attachment vs Transit Gateway peering for a regulated subsidiary | Planned |
-| 0007 | ASN plan, route filtering and summarisation | Planned |
-| 0008 | Multi-cloud connection pattern (AWS ↔ Azure) | Planned |
-| 0010 | Hybrid DNS design | Planned |
-| 0011 | Endpoints and egress model | Planned |
+| [0002](docs/decisions/0002-terraform-state.md) | Terraform state in one bucket per organisation | Accepted |
+| — | Segment matrix | Planned (Task 4) |
+| — | Addressing strategy (IPAM) | Planned (Task 5) |
+| — | Inspection model and cost | Planned (Task 6) |
+| — | Private NAT vs Cloud WAN 1:1 NAT for overlapping ranges | Planned (Task 7) |
+| — | Direct attachment vs Transit Gateway peering for a regulated subsidiary | Planned (Task 8) |
+| — | ASN plan, route filtering and summarisation | Planned (Task 9) |
+| — | Multi-cloud connection pattern (AWS ↔ Azure) | Planned (Task 10) |
+| — | Hybrid DNS design | Planned (Task 14) |
+| — | Endpoints and egress model | Planned (Task 15) |
+
+ADRs are numbered in the order they're written.
 
 ## Roadmap
 
@@ -85,7 +89,7 @@ Every trade-off is written down: context, options, decision, consequences, and c
 |---|---|---|
 | 1 | Repository and CI | ✅ Done |
 | 2 | Two organisations with guardrails | ✅ Done |
-| 3 | Terraform reaches every account | ⬜ |
+| 3 | Terraform reaches every account | 🟦 In progress |
 | 4 | First core network and segment matrix | ⬜ |
 | 5 | IPAM hands out the addresses | ⬜ |
 | 6 | Centralised inspection | ⬜ |

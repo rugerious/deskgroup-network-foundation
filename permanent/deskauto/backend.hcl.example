@@ -1,0 +1,12 @@
+# Copy to backend.hcl (git-ignored) after the state bucket exists, then:
+#   terraform init -migrate-state -backend-config=backend.hcl
+bucket       = "deskauto-tfstate-<deskauto-network-account-id>-eu-west-2"
+key          = "permanent/deskauto.tfstate"
+region       = "eu-west-2"
+encrypt      = true
+use_lockfile = true
+
+# The bucket lives in deskauto-network, so the backend assumes the same role.
+assume_role = {
+  role_arn = "arn:aws:iam::<deskauto-network-account-id>:role/OrganizationAccountAccessRole"
+}
