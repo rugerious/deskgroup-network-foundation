@@ -28,6 +28,8 @@ resource "aws_organizations_account" "deskauto" {
     prevent_destroy = true
     # AWS doesn't return these after creation, so Terraform would show a
     # change on every plan without this.
-    ignore_changes = [role_name, iam_user_access_to_billing]
+    # tags / tags_all: TagResource on these accounts fails with
+    # ConcurrentModificationException (breakage note 02).
+    ignore_changes = [role_name, iam_user_access_to_billing, tags, tags_all]
   }
 }

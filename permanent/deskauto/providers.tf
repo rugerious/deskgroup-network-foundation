@@ -3,10 +3,15 @@
 provider "aws" {
   region = var.home_region
 
+  # Safety: refuse to run against any account but the Deskauto management
+  # account, even if the shell holds credentials for another one.
+  allowed_account_ids = [var.expected_account_id]
+
   default_tags {
     tags = {
       Project   = "deskgroup-network-foundation"
       Layer     = "permanent"
+      Org       = "deskauto"
       ManagedBy = "terraform"
     }
   }

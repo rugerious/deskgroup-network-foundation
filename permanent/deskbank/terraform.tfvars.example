@@ -1,9 +1,10 @@
 # Copy to terraform.tfvars (git-ignored) and fill in real values.
 # Each account email must be unique across all of AWS.
 
-deskauto_accounts = {
-  "deskauto-network" = "you+deskauto-network@example.com"
-  "deskauto-stands"  = "you+deskauto-stands@example.com"
+expected_account_id = "222222222222"
+
+deskbank_accounts = {
+  "deskbank-credit" = "you+deskbank-credit@example.com"
 }
 
 budget_alert_email = "you@example.com"
