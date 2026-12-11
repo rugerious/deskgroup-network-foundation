@@ -66,7 +66,7 @@ Every trade-off is written down: context, options, decision, consequences, and c
 | ADR | Decision | Status |
 |---|---|---|
 | [0000](docs/decisions/0000-template.md) | ADR template | Template |
-| 0001 | Organizations + SCPs instead of Control Tower | Planned |
+| [0001](docs/decisions/0001-organizations-and-scps.md) | Organizations, an OU and SCPs instead of Control Tower | Accepted |
 | 0002 | Segment matrix | Planned |
 | 0003 | Addressing strategy (IPAM) | Planned |
 | 0004 | Inspection model and cost | Planned |
@@ -82,7 +82,7 @@ Every trade-off is written down: context, options, decision, consequences, and c
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Repository and CI | ✅ Done |
-| 2 | Two organisations with guardrails | ⬜ |
+| 2 | Two organisations with guardrails | 🟦 In progress |
 | 3 | Terraform reaches every account | ⬜ |
 | 4 | First core network and segment matrix | ⬜ |
 | 5 | IPAM hands out the addresses | ⬜ |
