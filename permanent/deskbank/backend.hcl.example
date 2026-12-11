@@ -1,0 +1,7 @@
+# Copy to backend.hcl (git-ignored) after the state bucket exists, then:
+#   AWS_PROFILE=deskbank terraform init -migrate-state -backend-config=backend.hcl
+bucket       = "deskbank-tfstate-<deskbank-management-account-id>-eu-west-2"
+key          = "permanent/deskbank.tfstate"
+region       = "eu-west-2"
+encrypt      = true
+use_lockfile = true

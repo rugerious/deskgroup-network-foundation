@@ -1,5 +1,6 @@
 # --- Private tracker: never on GitHub ---
 *_continue.md
+*_decision_vault.md
 
 # --- Terraform ---
 .terraform/
@@ -18,6 +19,9 @@ override.tf.json
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
+
+# Backend config holds bucket names with account IDs: never committed.
+backend.hcl
 
 # --- Secrets and local config ---
 .env
